@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* All your existing CSS here - keep it exactly as you had it */
     :root {
       --bg: #020617;
       --surface: #0b1221;
@@ -1310,36 +1309,64 @@
     const MAINTENANCE_MODE = false;
 
     // ==================================================
-    // SCRIPT PRESETS
+    // SCRIPT PRESETS - FIXED WITH WORKING SCRIPTS
     // ==================================================
     const SCRIPT_PRESETS = [
       {
-        name: 'Aureus V1',
-        desc: 'CrackedByIncreaseron executor script',
+        name: 'Aureus V1 - Cracked',
+        desc: 'CrackedByIncreaseron executor - Replace USERNAME',
         tag: 'red',
         tagText: 'EXPLOIT',
-        script: 'require(6036737823).CrackedByIncreaseron("username")'
+        script: 'require(6036737823).CrackedByIncreaseron("USERNAME")'
       },
       {
         name: 'Patrick Destroyer',
-        desc: 'Patrick from SpongeBob scare script',
+        desc: 'Patrick scare script - Replace USERNAME',
         tag: 'orange',
         tagText: 'FUN',
-        script: 'require(5115793531).scare("username")'
+        script: 'require(5115793531).scare("USERNAME")'
       },
       {
-        name: 'F3X Tools',
-        desc: 'F3X building tool executor',
+        name: 'F3X Building Tools',
+        desc: 'F3X builder - Replace USERNAME',
         tag: 'blue',
         tagText: 'BUILD',
-        script: 'require(4869378421).F3X("username")'
+        script: 'require(4869378421).F3X("USERNAME")'
       },
       {
-        name: 'Happy Hub (Sentinel)',
-        desc: 'SentinelPrime from Happy Hub',
+        name: 'Happy Hub Sentinel',
+        desc: 'SentinelPrime - Replace USERNAME',
         tag: 'green',
         tagText: 'HUB',
-        script: 'require(109690586705177).SentinelPrime("username")'
+        script: 'require(109690586705177).SentinelPrime("USERNAME")'
+      },
+      {
+        name: 'Infinite Yield',
+        desc: 'Infinite Yield Admin - Replace USERNAME',
+        tag: 'red',
+        tagText: 'ADMIN',
+        script: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()'
+      },
+      {
+        name: 'CMD-X',
+        desc: 'CMD-X Admin - Replace USERNAME',
+        tag: 'orange',
+        tagText: 'ADMIN',
+        script: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source"))()'
+      },
+      {
+        name: 'Dex Explorer V2',
+        desc: 'Dex Explorer - Replace USERNAME',
+        tag: 'blue',
+        tagText: 'DEV',
+        script: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/0DxD/dex/main/dex.lua"))()'
+      },
+      {
+        name: 'Remote Spy',
+        desc: 'Remote Spy - Replace USERNAME',
+        tag: 'green',
+        tagText: 'SPY',
+        script: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/0DxD/remotespy/main/remotespy.lua"))()'
       }
     ];
 
@@ -1829,7 +1856,7 @@
         return alert('Select a target server first');
       }
       const playerName = player || linkedRobloxUser || 'username';
-      const finalScript = script.replace(/username/g, playerName).replace(/usernamehere/g, playerName).replace(/urusernamehere/g, playerName);
+      const finalScript = script.replace(/USERNAME/g, playerName).replace(/username/g, playerName).replace(/usernamehere/g, playerName).replace(/urusernamehere/g, playerName);
       addConsoleLog(`Running preset on server ${serverId} for player ${playerName}`, 'info');
       sendScriptCommand(serverId, player, finalScript);
     }
@@ -1848,10 +1875,10 @@
       addConsoleLog(`Switched to ${tab} tab`, 'info');
     }
 
-     async function executeScript() {
-          const serverId = $('execServerSelect').value;
-          const player = $('execPlayerSelect').value;
-          let script = $('scriptInput').value.trim();
+    async function executeScript() {
+      const serverId = $('execServerSelect').value;
+      const player = $('execPlayerSelect').value;
+      let script = $('scriptInput').value.trim();
       
       if (!serverId) {
         addConsoleLog('ERROR: Select a target server', 'error');
@@ -1863,20 +1890,20 @@
       }
       
       const playerName = player || linkedRobloxUser || 'username';
-      script = script.replace(/username/g, playerName).replace(/usernamehere/g, playerName).replace(/urusernamehere/g, playerName);
+      script = script.replace(/USERNAME/g, playerName).replace(/username/g, playerName).replace(/usernamehere/g, playerName).replace(/urusernamehere/g, playerName);
       
       addConsoleLog(`Executing script on ${serverId}`, 'info');
       
-        try {
-           const response = await fetch(`${API_URL}/api/execute`, {  // <-- CHANGE THIS LINE
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify({
-           serverId: serverId,
-           player: player || 'ALL',
-           script: script
-       })
-     });
+      try {
+        const response = await fetch(`${API_URL}/api/execute`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            serverId: serverId,
+            player: player || 'ALL',
+            script: script
+          })
+        });
         
         const result = await response.json();
         
